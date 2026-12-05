@@ -28,8 +28,13 @@ złote ramy i reszta zdjęcia z Topaza. Polecenie:
 `python3 poprawki/popraw_lokalnie.py 00-oryginaly/zdjecie2.jpg topaz-2x/zdjecie2.png wynik.png "-20,-20;478,-20;480,372;542,1662;-20,1662" "2385,-20;3092,-20;3092,1652;2340,1652"`
 Porównanie: `porownania/zdjecie2_odbicia_poprawka.jpg`.
 
+## Poprawka zdjęcia 6 (odbicia w witrynach)
+Jak w zdjęciu 2 – obie witryny z niepoprawianego oryginału, ramy i reszta z Topaza:
+`python3 poprawki/popraw_lokalnie.py 00-oryginaly/zdjecie6.jpg topaz-2x/zdjecie6.png wynik.png "-20,-20;535,-20;536,305;600,1646;-20,1646" "2456,-20;3092,-20;3092,1646;2408,1646"`
+Porównanie: `porownania/zdjecie6_odbicia_poprawka.jpg`.
+
 ## Przegląd zdjęć 2–6 pod kątem zmyśleń
 Sprawdzone przed/po: witryny, napisy, dłonie, pierścionki, paznokcie, guziki, buty, graffiti.
 Lustrzane logo „Florek” w witrynie (zdjęcia 2 i 6) zostaje w wersji z Topaza – zaakceptowane.
-Zdjęcia 3–6 są bez poprawek. `poprawki/popraw_lokalnie.py` zostaje jako narzędzie do lokalnych
+Zdjęcia 3, 4 i 5 są bez poprawek. `poprawki/popraw_lokalnie.py` zostaje jako narzędzie do lokalnych
 poprawek (prostokąty `x1,y1,x2,y2` w układzie 3072×4096).

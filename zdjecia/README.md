@@ -16,10 +16,10 @@ Model: **Topaz Wonder 4** (szablon `api_topaz_image_enhance_wonder4`), powiększ
 Status: wszystkie 6 zdjęć gotowe (koszt ok. 38 kredytów/zdjęcie).
 
 ## Poprawka zdjęcia 1 (odbicie w szybie)
-Topaz zmyślił w odbiciu tablicę rejestracyjną (nieistniejące znaki) i wygiął znak drogowy.
-`poprawki/popraw_szybe_zdjecie1.py` wstawia w tych dwóch miejscach wierne powiększenie oryginału
-(odszumienie bloków JPEG + powiększenie + lekkie wyostrzenie), z miękkim przejściem;
-reszta szyby (balkony, naklejka „UWAGA MONITORING”) zostaje z Topaza.
+Topaz zmyślił w odbiciu tablicę rejestracyjną (nieistniejące znaki) i przechylił znak drogowy.
+`poprawki/popraw_szybe_zdjecie1.py` (na bazie wyniku Topaza):
+- znak drogowy ze słupkiem wyprostowany (obrót −4° wokół podstawy słupka),
+- na tablicy usunięte zmyślone znaki – zostaje miękka, nieczytelna tablica z ramką.
 Porównanie: `porownania/zdjecie1_szyba_poprawka.jpg`.
 
 ## Przegląd zdjęć 2–6 pod kątem zmyśleń

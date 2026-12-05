@@ -33,3 +33,8 @@ Sprawdzone przed/po: witryny, napisy, dłonie, pierścionki, paznokcie, guziki, 
 Lustrzane logo „Florek” w witrynie (zdjęcia 2 i 6) zostaje w wersji z Topaza – zaakceptowane.
 Zdjęcia 3, 4, 5 i 6 są bez poprawek (prosto z Topaza). `poprawki/popraw_lokalnie.py` zostaje jako narzędzie do lokalnych
 poprawek (prostokąty `x1,y1,x2,y2` w układzie 3072×4096).
+
+## Metadane
+Wszystkie pliki w `pelna-rozdzielczosc/` i `instagram/` są całkowicie pozbawione metadanych
+(`poprawki/usun_metadane.py`: usuwa APP0–APP15 i COM z JPEG – JFIF, EXIF, XMP, ICC, IPTC, C2PA;
+z PNG wszystko poza samym obrazem – m.in. workflow/prompt z Comfy w JSON). Obraz bez ponownej kompresji.

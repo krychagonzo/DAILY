@@ -1,18 +1,19 @@
 # Zdjęcie 1 – poprawka odbicia w szybie (na bazie wyniku Topaza):
-#  1. znak drogowy: wyprostowany (obrót o -4° wokół podstawy słupka, żeby słupek i tablica stały pionowo)
+#  1. znak drogowy: wyprostowany sam znak (obrót -4.5° wokół mocowania), słupek bez zmian
 #  2. tablica rejestracyjna: zmyślone znaki usunięte – zostaje miękka, nieczytelna tablica z ramką,
 #     tak jak wygląda tablica w odbiciu za szybą (nic nie jest dorabiane)
 import sys, cv2, numpy as np
 topaz, out = sys.argv[1:3]
 T = cv2.imread(topaz).astype(np.float32); H, W = T.shape[:2]
 R = T.copy()
-# --- 1. znak: obrót całego fragmentu wokół podstawy słupka
-PIVOT, ANGLE = (551, 1575), -4.0
+# --- 1. znak: obrót samego znaku (trójkąt + niebieska tablica) wokół miejsca mocowania na słupku;
+#        słupek zostaje bez zmian
+PIVOT, ANGLE = (531, 1418), -4.5
 M = cv2.getRotationMatrix2D(PIVOT, ANGLE, 1.0)
 rot = cv2.warpAffine(T, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
 m = np.zeros((H, W), np.float32)
-cv2.fillPoly(m, [np.array([(468, 1140), (598, 1140), (590, 1585), (500, 1585)], np.int32)], 1.0)
-m = cv2.GaussianBlur(m, (0, 0), 7)[..., None]
+cv2.fillPoly(m, [np.array([(470, 1135), (590, 1135), (585, 1424), (478, 1424)], np.int32)], 1.0)
+m = cv2.GaussianBlur(m, (0, 0), 4)[..., None]
 R = R * (1 - m) + rot * m
 # --- 2. tablica: wnętrze bez znaków (mocne rozmycie tylko w środku tablicy, ramka zostaje)
 x1, y1, x2, y2 = 520, 1768, 575, 1816

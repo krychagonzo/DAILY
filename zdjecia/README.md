@@ -18,7 +18,7 @@ Status: wszystkie 6 zdjęć gotowe (koszt ok. 38 kredytów/zdjęcie).
 ## Poprawka zdjęcia 1 (odbicie w szybie)
 Topaz zmyślił w odbiciu tablicę rejestracyjną (nieistniejące znaki) i przechylił znak drogowy.
 `poprawki/popraw_szybe_zdjecie1.py` (na bazie wyniku Topaza):
-- znak drogowy ze słupkiem wyprostowany (obrót −4° wokół podstawy słupka),
+- wyprostowany sam znak drogowy (obrót −4,5° wokół mocowania), słupek bez zmian,
 - na tablicy usunięte zmyślone znaki – zostaje miękka, nieczytelna tablica z ramką.
 Porównanie: `porownania/zdjecie1_szyba_poprawka.jpg`.
 

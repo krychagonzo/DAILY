@@ -24,8 +24,6 @@ Porównanie: `porownania/zdjecie1_szyba_poprawka.jpg`.
 
 ## Przegląd zdjęć 2–6 pod kątem zmyśleń
 Sprawdzone przed/po: witryny, napisy, dłonie, pierścionki, paznokcie, guziki, buty, graffiti.
-Jedyny błąd: lustrzane logo „Florek” w lewej witrynie (zdjęcia 2 i 6) – Topaz zamienił je w
-nieistniejące znaki i dorobił linijkę fałszywego tekstu. Poprawione `poprawki/popraw_lokalnie.py`:
-- zdjęcie 6: `195,1215,505,1410`
-- zdjęcie 2: `195,1245,535,1395`
-Porównanie: `porownania/zdjecia2i6_witryna_poprawka.jpg`. Zdjęcia 3, 4, 5 bez zmian.
+Lustrzane logo „Florek” w witrynie (zdjęcia 2 i 6) zostaje w wersji z Topaza – zaakceptowane.
+Zdjęcia 2–6 są bez poprawek. `poprawki/popraw_lokalnie.py` zostaje jako narzędzie do lokalnych
+poprawek (prostokąty `x1,y1,x2,y2` w układzie 3072×4096).

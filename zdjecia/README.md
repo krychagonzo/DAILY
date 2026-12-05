@@ -21,3 +21,11 @@ Topaz zmyślił w odbiciu tablicę rejestracyjną (nieistniejące znaki) i wygi�
 (odszumienie bloków JPEG + powiększenie + lekkie wyostrzenie), z miękkim przejściem;
 reszta szyby (balkony, naklejka „UWAGA MONITORING”) zostaje z Topaza.
 Porównanie: `porownania/zdjecie1_szyba_poprawka.jpg`.
+
+## Przegląd zdjęć 2–6 pod kątem zmyśleń
+Sprawdzone przed/po: witryny, napisy, dłonie, pierścionki, paznokcie, guziki, buty, graffiti.
+Jedyny błąd: lustrzane logo „Florek” w lewej witrynie (zdjęcia 2 i 6) – Topaz zamienił je w
+nieistniejące znaki i dorobił linijkę fałszywego tekstu. Poprawione `poprawki/popraw_lokalnie.py`:
+- zdjęcie 6: `195,1215,505,1410`
+- zdjęcie 2: `195,1245,535,1395`
+Porównanie: `porownania/zdjecia2i6_witryna_poprawka.jpg`. Zdjęcia 3, 4, 5 bez zmian.

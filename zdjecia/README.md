@@ -20,10 +20,16 @@ Topaz zmyślił w odbiciu tablicę rejestracyjną (nieistniejące znaki) i wygi�
 `poprawki/popraw_szybe_zdjecie1.py` wstawia w tych dwóch miejscach (znak ze słupkiem, samochód z tablicą)
 wierne, niepoprawiane przez AI powiększenie oryginału (odszumienie bloków JPEG + powiększenie +
 lekkie wyostrzenie), z miękkim przejściem; reszta zdjęcia zostaje z Topaza.
-Porównanie: `porownania/zdjecie1_szyba_poprawka.jpg`. Pozostałe zdjęcia – bez poprawek.
+Porównanie: `porownania/zdjecie1_szyba_poprawka.jpg`. 
+
+## Poprawka zdjęcia 2 (odbicia w witrynach)
+W obie witryny (lewą i prawą) wstawione wierne, niepoprawiane przez AI powiększenie oryginału;
+złote ramy i reszta zdjęcia z Topaza. Polecenie:
+`python3 poprawki/popraw_lokalnie.py 00-oryginaly/zdjecie2.jpg topaz-2x/zdjecie2.png wynik.png "-20,-20;478,-20;480,372;542,1662;-20,1662" "2385,-20;3092,-20;3092,1652;2340,1652"`
+Porównanie: `porownania/zdjecie2_odbicia_poprawka.jpg`.
 
 ## Przegląd zdjęć 2–6 pod kątem zmyśleń
 Sprawdzone przed/po: witryny, napisy, dłonie, pierścionki, paznokcie, guziki, buty, graffiti.
 Lustrzane logo „Florek” w witrynie (zdjęcia 2 i 6) zostaje w wersji z Topaza – zaakceptowane.
-Zdjęcia 2–6 są bez poprawek. `poprawki/popraw_lokalnie.py` zostaje jako narzędzie do lokalnych
+Zdjęcia 3–6 są bez poprawek. `poprawki/popraw_lokalnie.py` zostaje jako narzędzie do lokalnych
 poprawek (prostokąty `x1,y1,x2,y2` w układzie 3072×4096).

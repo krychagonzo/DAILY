@@ -13,4 +13,4 @@ Model: **Topaz Wonder 4** (szablon `api_topaz_image_enhance_wonder4`), powiększ
 
 `topaz-2x/` (bezstratne PNG z Comfy, ~22 MB/szt.) nie jest w repozytorium.
 
-Status: zdjęcie 1 – test zrobiony; zdjęcia 2–6 czekają.
+Status: wszystkie 6 zdjęć gotowe (koszt ok. 38 kredytów/zdjęcie).

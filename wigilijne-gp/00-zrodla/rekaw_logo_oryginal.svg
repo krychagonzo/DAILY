@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90mm" height="90mm" viewBox="0 0 900 900">
+  
+  <path d="M450 40 L800 175 L765 565 C745 715 615 805 450 860 C285 805 155 715 135 565 L100 175 Z" fill="none" stroke="#FFFFFF" stroke-width="26" stroke-linejoin="miter" />
+  <path d="M450 78 L762 198 L731 555 C714 685 598 766 450 816 C302 766 186 685 169 555 L138 198 Z" fill="none" stroke="#E10600" stroke-width="12" stroke-linejoin="miter" />
+
+  
+  <g fill="#FFFFFF">
+    <rect x="270" y="185" width="45" height="34" />
+    <rect x="360" y="185" width="45" height="34" />
+    <rect x="450" y="185" width="45" height="34" />
+    <rect x="540" y="185" width="45" height="34" />
+    <rect x="315" y="219" width="45" height="34" />
+    <rect x="405" y="219" width="45" height="34" />
+    <rect x="495" y="219" width="45" height="34" />
+    <rect x="585" y="219" width="45" height="34" />
+  </g>
+  <rect x="240" y="268" width="420" height="8" fill="#E10600" />
+
+  
+  <g transform="translate(450, 338)" fill="#FFFFFF">
+    <polygon points="0,-42 10,-10 42,0 10,10 0,42 -10,10 -42,0 -10,-10" />
+    <circle cx="0" cy="0" r="10" fill="#E10600" />
+  </g>
+
+  
+  <text x="450" y="455" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="68" font-weight="900" letter-spacing="8" fill="#FFFFFF">WIGILIJNE</text>
+
+  
+  <polygon points="165,485 755,485 730,595 140,595" fill="#E10600" />
+  <text x="448" y="566" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="78" font-weight="900" font-style="italic" letter-spacing="4" fill="#FFFFFF">GRAND PRIX</text>
+
+  
+  <rect x="290" y="630" width="320" height="6" fill="#FFFFFF" />
+  <text x="450" y="725" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="94" font-weight="900" font-style="italic" letter-spacing="10" fill="#FFFFFF">2026</text>
+</svg>

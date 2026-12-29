@@ -12,3 +12,11 @@ Skrypty:
 2. `python3 polton_czarna_koszulka.py przygotowane.png wynik.svg 280 40 4` – szerokość w mm, liniatura w lpi, skala źródła.
 
 Podglądy: `podglad_czarna_koszulka.png`, `zblizenie_skrzydla.png`, `zblizenie_tors.png`, `zblizenie_wstega.png`.
+
+## Wersja W PEŁNI RASTROWA (zalecana) – `aniol_veni_vidi_vici_pelny_raster.svg`
+280 × 221,9 mm, jeden kolor (biały), same krzywe.
+- Postać wycięta modelem BiRefNet (`wytnij.py`, maska `alfa.png`): ostre szpice piór i głębokie szczeliny między nimi.
+- Całość z kropek: raster AM 35 lpi, kąt 22,5°. Brak pełnych plam (biel maks. ~90% pokrycia). Czerń to wyłącznie koszulka.
+- Krawędzie postaci przechodzą miękko w kropki.
+Skrypt: `python3 polton_pelny.py przygotowane.png alfa.png wynik.svg 280 35`.
+Podglądy: `podglad_pelny_raster.png`, `zblizenie_skrzydla_pelny_raster.png`, `zblizenie_tors_pelny_raster.png`.

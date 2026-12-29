@@ -13,19 +13,24 @@ rgb = a[:, :, :3]
 if a.shape[2] == 4:
     al = a[:, :, 3:4] / 255; rgb = rgb * al + 255 * (1 - al)
 g = cv2.cvtColor(rgb.astype(np.uint8), cv2.COLOR_BGR2GRAY)
-# --- sylwetka: wszystko, co nie jest czystą bielą tła, domknięte i bez dziur;
-#     duże, czysto białe obszary w środku (tło między ramieniem a skrzydłem) zostają tłem
-gb = cv2.GaussianBlur(g, (0, 0), 1.5 * K)
-ink = (gb < 238).astype(np.uint8)
-closed = cv2.morphologyEx(ink, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15 * K, 15 * K)))
+# --- sylwetka po KRESCE rysunku (black-hat = cienkie ciemne linie), nie po jasności:
+#     szara mgiełka wokół skrzydeł nie ma kreski, więc zostaje tłem, a pióra są wycięte
+#     wzdłuż swoich konturów (szpice piór i szczeliny między nimi)
+gs = cv2.GaussianBlur(g, (0, 0), 0.6 * K).astype(np.float32)
+bh = cv2.morphologyEx(gs, cv2.MORPH_BLACKHAT, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9 * K | 1, 9 * K | 1)))
+stroke = ((bh > 20) | (gs < 150)).astype(np.uint8)
+n, lab, st, _ = cv2.connectedComponentsWithStats(stroke, 8)
+stroke = np.isin(lab, [i for i in range(1, n) if st[i][4] >= 40 * K * K]).astype(np.uint8)
+closed = cv2.morphologyEx(stroke, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (8 * K | 1, 8 * K | 1)))
 ff = closed.copy(); h, w = ff.shape
 cv2.floodFill(ff, np.zeros((h + 2, w + 2), np.uint8), (0, 0), 2)
 mask = (ff != 2).astype(np.uint8)
-n, lab, st, _ = cv2.connectedComponentsWithStats(((mask > 0) & (gb >= 247)).astype(np.uint8), 8)
+n, lab, st, _ = cv2.connectedComponentsWithStats(((mask > 0) & (gs >= 250) & (closed == 0)).astype(np.uint8), 8)
 mask[np.isin(lab, [i for i in range(1, n) if st[i][4] > 1500 * K * K])] = 0
 n, lab, st, _ = cv2.connectedComponentsWithStats(mask, 8)
 mask = np.isin(lab, [i for i in range(1, n) if st[i][4] >= 300 * K * K]).astype(np.uint8)
-mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3 * K, 3 * K)))
+mask = cv2.erode(mask, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (K + 1, K + 1)))   # bez jasnej obwódki
+g = g.astype(np.uint8)
 ys, xs = np.where(mask > 0); pad = 12 * K
 x0, y0, x1, y1 = max(xs.min() - pad, 0), max(ys.min() - pad, 0), min(xs.max() + pad, w), min(ys.max() + pad, h)
 g = g[y0:y1, x0:x1].astype(np.float32) / 255; mask = mask[y0:y1, x0:x1].astype(np.float32)

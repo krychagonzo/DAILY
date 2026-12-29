@@ -25,8 +25,12 @@ closed = cv2.morphologyEx(stroke, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2
 ff = closed.copy(); h, w = ff.shape
 cv2.floodFill(ff, np.zeros((h + 2, w + 2), np.uint8), (0, 0), 2)
 mask = (ff != 2).astype(np.uint8)
-n, lab, st, _ = cv2.connectedComponentsWithStats(((mask > 0) & (gs >= 250) & (closed == 0)).astype(np.uint8), 8)
-mask[np.isin(lab, [i for i in range(1, n) if st[i][4] > 1500 * K * K])] = 0
+# zamknięte, gładkie i jasne pola bez faktury = prześwit tła (między głową a ramieniem);
+# pomijamy wstęgę (y > 780 w skali oryginału) i małe pola (blik na klatce piersiowej)
+f = g.astype(np.float32); mu = cv2.blur(f, (6 * K, 6 * K))
+sd = np.sqrt(np.maximum(cv2.blur(f * f, (6 * K, 6 * K)) - mu * mu, 0))
+n, lab, st, _ = cv2.connectedComponentsWithStats(((mu > 232) & (sd < 6) & (closed == 0) & (mask > 0)).astype(np.uint8), 8)
+mask[np.isin(lab, [i for i in range(1, n) if st[i][4] > 1000 * K * K and st[i][1] < 780 * K])] = 0
 n, lab, st, _ = cv2.connectedComponentsWithStats(mask, 8)
 mask = np.isin(lab, [i for i in range(1, n) if st[i][4] >= 300 * K * K]).astype(np.uint8)
 mask = cv2.erode(mask, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (K + 1, K + 1)))   # bez jasnej obwódki

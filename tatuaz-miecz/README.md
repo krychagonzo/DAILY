@@ -10,3 +10,12 @@ Krzywe, bez obrysów, fontów i bitmap; 200 × 253,5 mm (dowolnie skalowalne). W
 (`id="jasnoszary"` itd.), ułożone od najjaśniejszej – bez szczelin między tonami.
 Usunięta przypadkowa plamka nad strzałą (ślad w pliku źródłowym).
 Skrypt: `python3 wektoryzuj.py zrodlo.webp wynik.svg jeden|tony 200`
+
+## Wersja na CZARNĄ koszulkę (biały nadruk z półtonami)
+`miecz_strzala_czarna_koszulka.svg` – 250 × 317 mm, jeden kolor: biały (#FFFFFF), krzywe.
+- zadrukowana tylko sylwetka rysunku (tło wokół zostaje kolorem koszulki),
+- jasne partie = biały tusz, ciemna kreska/kreskowanie = czerń koszulki (efekt grawerunku na ciemnym tle),
+- szare cieniowanie jako raster AM 40 lpi (kąt 22,5°, kropka okrągła), ostre kreski bez rastra,
+- pełna biel i głęboka czerń bez kropek; lekka kompensacja przyrostu punktu.
+Podgląd: `podglad_czarna_koszulka.png`, zbliżenie: `zblizenie_czarna_koszulka.png`.
+Skrypt: `python3 polton_czarna_koszulka.py zrodlo.webp wynik.svg 250 40` (szerokość mm, liniatura lpi).
